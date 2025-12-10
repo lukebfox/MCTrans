@@ -17,11 +17,12 @@ MCTrans++: MCTrans.o $(OBJECTS) $(HEADERS) Makefile Makefile.local
 
 PYTHON_NAME=MCTrans
 PYTHON_OUTPUT=$(PYTHON_NAME)$(shell python3-config --extension-suffix)
+PYTHON_SOURCES=PythonInterface.cpp PyMirrorPlasma.cpp PyMCTransConfig.cpp
 
 python: $(PYTHON_OUTPUT)
 
-$(PYTHON_OUTPUT): $(OBJECTS) $(PHYSICS_OBJECTS) Python.cpp PyTransportSystem.hpp
-	$(CXX) $(CXXFLAGS) $(shell python3 -m pybind11 --includes) -shared -fPIC -o $@ PythonInterface.cpp $(OBJECTS) $(SUN_LINK_FLAGS) $(NETCDF_LINK_FLAGS) $(EXTRA_LD_FLAGS)
+$(PYTHON_OUTPUT): $(OBJECTS) $(PYTHON_SOURCES)
+	$(CXX) $(CXXFLAGS) $(shell python3 -m pybind11 --includes) -shared -fPIC -o $@ $(PYTHON_SOURCES) $(OBJECTS) $(SUN_LINK_FLAGS) $(NETCDF_LINK_FLAGS) $(EXTRA_LD_FLAGS)
 
 
 MCTrans.pdf: manual/Makefile manual/MCTrans.tex manual/macros.tex manual/references.bib
